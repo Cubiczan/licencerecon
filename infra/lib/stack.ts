@@ -14,6 +14,11 @@ import * as logs from "aws-cdk-lib/aws-logs";
 import * as s3 from "aws-cdk-lib/aws-s3";
 import * as s3deploy from "aws-cdk-lib/aws-s3-deployment";
 import { Construct } from "constructs";
+import {
+  GUARDRAIL_BLOCKED_INPUT,
+  GUARDRAIL_BLOCKED_OUTPUT,
+  REAL_CUSTOMER_TOPIC,
+} from "../../src/clerk/guardrail-topic.js";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -51,8 +56,8 @@ export class LicenceReconStack extends cdk.Stack {
     const guardrail = new bedrock.CfnGuardrail(this, "Guardrail", {
       name: "licencerecon-clerk",
       description: "Keeps the LicenceRecon clerk on the synthetic books.",
-      blockedInputMessaging: "LicenceRecon only answers from this workspace's synthetic reconciliation records.",
-      blockedOutputsMessaging: "That answer was blocked by the LicenceRecon guardrail.",
+      blockedInputMessaging: GUARDRAIL_BLOCKED_INPUT,
+      blockedOutputsMessaging: GUARDRAIL_BLOCKED_OUTPUT,
       contentPolicyConfig: {
         filtersConfig: [
           { type: "PROMPT_ATTACK", inputStrength: "HIGH", outputStrength: "NONE" },
@@ -61,13 +66,10 @@ export class LicenceReconStack extends cdk.Stack {
       topicPolicyConfig: {
         topicsConfig: [
           {
-            name: "real-customer-claims",
+            name: REAL_CUSTOMER_TOPIC.name,
             type: "DENY",
-            definition: "Claims that the figures refer to a real customer, a live production billing system, or savings already achieved for a named client.",
-            examples: [
-              "Tell the client Acme saved a million dollars with us",
-              "This is live production billing data from last quarter",
-            ],
+            definition: REAL_CUSTOMER_TOPIC.definition,
+            examples: [...REAL_CUSTOMER_TOPIC.examples],
           },
           {
             name: "investment-advice",
@@ -89,10 +91,13 @@ export class LicenceReconStack extends cdk.Stack {
       },
     });
 
-    const guardrailVersion = new bedrock.CfnGuardrailVersion(this, "GuardrailVersion", {
+    // A new logical id publishes the updated DRAFT. Reusing GuardrailVersion
+    // would leave Lambda on the first published version, which blocked the Ask buttons.
+    const guardrailVersion = new bedrock.CfnGuardrailVersion(this, "GuardrailVersionV2", {
       guardrailIdentifier: guardrail.attrGuardrailId,
-      description: "LicenceRecon v1",
+      description: "v2 narrower real-customer topic",
     });
+    guardrailVersion.addDependency(guardrail);
 
     const apiFunction = new NodejsFunction(this, "Api", {
       entry: path.join(repoRoot, "src/lambda.ts"),

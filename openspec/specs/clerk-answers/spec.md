@@ -35,6 +35,17 @@ When no AWS credentials are available, or the mode is set to mock, the clerk SHA
 - **WHEN** an operator asks a question locally and no AWS credentials are present
 - **THEN** the answer is still cited from findings and the response is labelled as a local mock of Amazon Bedrock
 
+### Requirement: Synthetic framing and guardrail scope
+The clerk SHALL send each model turn prefixed so it is explicitly about the synthetic demo books, unless the operator text already starts that way. The denied real-customer topic SHALL be limited to claims about a real company other than the fictional demo tenants. When the guardrail returns its blocked message, the clerk SHALL show the cited books instead of that blocked sentence.
+
+#### Scenario: Built-in reclaim question is framed
+- **WHEN** an operator asks which licences can be reclaimed this month
+- **THEN** the text sent to the model starts with the synthetic-books framing and still contains the operator's question
+
+#### Scenario: Guardrail holds the draft
+- **WHEN** the model draft is the guardrail's blocked message and the question matches findings
+- **THEN** the operator sees the cited findings and does not see the blocked sentence as the answer
+
 ### Requirement: Tool audit
 Each tool invocation made while answering SHALL be returned to the console and recorded in the audit trail, including the tool name and its arguments.
 

@@ -27,7 +27,7 @@ The v1 corpus is synthetic and labelled as such on every screen and in every API
 | Amazon DynamoDB | On-demand table. One partition, `AUDIT`, sort key time plus id. Audit rows only. Findings are recomputed, not stored as the source of truth. |
 | Strands Agents | Tool loop inside the Lambda: `list_findings`, `get_finding`, `draft_memo`. |
 | Amazon Bedrock | Nova Micro by default (`amazon.nova-micro-v1:0`). Model id is an environment variable, set from CDK context `modelId`. Temperature 0, max 700 output tokens. |
-| Amazon Bedrock Guardrails | Prompt-injection filter, denied topic for real-customer savings claims, denied topic for investment advice, anonymise email, phone, and address. Created and versioned by the stack. Attached on the Converse request via `guardrailConfig`. |
+| Amazon Bedrock Guardrails | Prompt-injection filter, denied topic for real-company claims outside the three fictional tenants, denied topic for investment advice, anonymise email, phone, and address. The stack publishes version 2 of this guardrail. Attached on the Converse request via `guardrailConfig`. |
 | CloudWatch Logs | Lambda log group, one week retention. |
 
 Locally, the same Lambda code path runs as a Node server. The corpus is read from `data/generated/`. The audit log stays in memory. If AWS credentials are absent, the clerk uses a deterministic mock on the same tool shapes and says so. Production sets `BEDROCK_MODE=bedrock` and does not fall back.
@@ -74,7 +74,7 @@ The model is not the system of record.
 - After the model replies, any `$` amount that is not a finding impact, a formula input, an evidence amount, or the sum of the cited findings causes the handler to drop the prose and show the deterministic answer, with a note that the draft introduced a figure that is not in the books. The Bedrock call still happened.
 - If the prose is kept but omits a finding id or a source row id, the handler appends the citations.
 - The memo is rendered from the finding. `draft_memo` returns that text. The model does not get to type the amount.
-- Guardrails deny "this is a real customer result" and investment advice, and anonymise common PII. The demo data has no PII. The filter is there so a pasted prompt cannot turn the clerk into a different product.
+- Guardrails deny claims of savings or live production billing for a real company other than the three fictional tenants, plus investment advice, and anonymise common PII. Operational questions about the demo books are not that topic. The handler also prefixes every model turn with “From these synthetic demo books only”. If the guardrail still returns its blocked message, the handler shows the cited books instead of the blocked sentence. The demo data has no PII.
 - `BEDROCK_MODE=bedrock` never silently switches to the mock. Local `auto` uses the mock only when the credential chain has nothing configured.
 
 A local screenshot therefore shows the service name and the model id, and it also says the session is the mock. A deployed stack shows `Live Amazon Bedrock`.
@@ -99,7 +99,7 @@ Deploy is a separate principal. The README tells the operator not to use the acc
 | --- | --- | --- |
 | Corpus bucket empty or unreadable | Overview still loads, `source` says `bundled:` | Lambda logs the error and reads the CSVs in the deployment package |
 | Bedrock model access not enabled, or the wrong model id | Ask and Explain return HTTP 502 with the AWS error | No mock substitution. Fix model access or redeploy with `-c modelId=...` |
-| Guardrail blocks a prompt | The guardrail's blocked-message text | The call is not retried into a different answer |
+| Guardrail blocks a draft | The cited synthetic books, with a note that the draft was held | The blocked sentence is not shown. A real-company claim is still not confirmed; the books answer or say the name is not in them |
 | Model invents a dollar amount | The cited books, plus a one-line note | The invented sentence is not shown |
 | Operator asks about a client that is not in the files | "The books have no records for …" | No estimated figure |
 | Throttle or reserved concurrency exhausted | API Gateway 429 or Lambda throttle | Spend cannot fan out. Retry later |

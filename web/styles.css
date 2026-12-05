@@ -265,13 +265,24 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .prompts { display: flex; flex-direction: column; gap: 8px; }
 .prompts button { text-align: left; background: var(--card); color: var(--ink); border-color: var(--line); }
 .answer {
-  white-space: pre-wrap;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 14px;
   min-height: 180px;
 }
+.answer p { margin: 0 0 0.7em; }
+.answer p:last-child { margin-bottom: 0; }
+.answer ul, .answer ol { margin: 0.2em 0 0.8em 1.2em; }
+.answer li { margin: 0.15em 0; }
+.answer strong { font-weight: 650; }
+.answer code, .answer pre {
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.answer code { padding: 0 4px; }
+.answer pre { padding: 10px 12px; overflow: auto; }
 .tools { margin-top: 10px; display: grid; gap: 6px; }
 .tools div {
   font-family: ui-monospace, monospace;
