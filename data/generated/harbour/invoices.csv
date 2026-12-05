@@ -1,0 +1,4 @@
+row_id,tenant_id,invoice_id,period,description,sku,service,quantity,unit_price_usd,amount_usd
+inv_hb_wms,harbour,INV-HB-2026-11,2026-11,Routeboard WMS Connector subscription,MKT-WMS-ROUTEBOARD,AWSMarketplace,1,480.00,480.00
+inv_hb_scanner,harbour,INV-HB-2026-11,2026-11,Yard scanner seats,YARD-SCAN,,40,12.00,480.00
+inv_hb_ec2,harbour,INV-HB-2026-11,2026-11,Amazon EC2 pass-through,,AmazonEC2,1,210.00,210.00

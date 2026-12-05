@@ -1,0 +1,3 @@
+row_id,tenant_id,sku,product_name,billing_model,purchased_quantity,active_quantity,unit_cost_usd,term_months,effective_start,effective_end,linked_service,linked_usage_type
+lic_ns_m365,northshore,M365-BUS-STD,Microsoft 365 Business Standard,seat,120,84,22.00,12,2026-01-01,2026-12-31,,
+lic_ns_counter,northshore,COUNTER-SEAT,Counter seat bundle,seat,25,25,15.00,1,2026-11-01,2026-11-30,,

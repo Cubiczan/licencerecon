@@ -1,0 +1,5 @@
+row_id,tenant_id,invoice_id,period,description,sku,service,quantity,unit_price_usd,amount_usd
+inv_ns_m365,northshore,INV-NS-2026-11,2026-11,Microsoft 365 Business Standard seats,M365-BUS-STD,,120,22.00,2640.00
+inv_ns_counter,northshore,INV-NS-2026-11,2026-11,Counter seat bundle,COUNTER-SEAT,,25,15.00,375.00
+inv_ns_ec2,northshore,INV-NS-2026-11,2026-11,Amazon EC2 pass-through,,AmazonEC2,1,87.60,87.60
+inv_ns_transfer,northshore,INV-NS-2026-11,2026-11,Data transfer pass-through,,AWSDataTransfer,1,18.25,18.25

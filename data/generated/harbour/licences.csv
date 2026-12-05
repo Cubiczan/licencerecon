@@ -1,0 +1,3 @@
+row_id,tenant_id,sku,product_name,billing_model,purchased_quantity,active_quantity,unit_cost_usd,term_months,effective_start,effective_end,linked_service,linked_usage_type
+lic_hb_wms,harbour,MKT-WMS-ROUTEBOARD,Routeboard WMS Connector,subscription,1,1,480.00,1,2026-06-01,2026-11-30,AWSMarketplace,RouteboardWMS
+lic_hb_scanner,harbour,YARD-SCAN,Yard scanner,seat,40,18,12.00,12,2026-02-01,2027-01-31,,

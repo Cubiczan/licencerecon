@@ -1,0 +1,5 @@
+row_id,tenant_id,invoice_id,period,description,sku,service,quantity,unit_price_usd,amount_usd
+inv_ls_rds,lakeside,INV-LS-2026-11,2026-11,RDS reserved capacity pass-through,,AmazonRDS,1,175.20,175.20
+inv_ls_hsm,lakeside,INV-LS-2026-11,2026-11,Vault HSM support,VAULT-HSM,,4,200.00,800.00
+inv_ls_paytoken,lakeside,INV-LS-2026-11,2026-11,Paytoken seats,PAYTOK-SEAT,,50,8.00,400.00
+inv_ls_cw,lakeside,INV-LS-2026-11,2026-11,Amazon CloudWatch pass-through,,AmazonCloudWatch,1,6.50,6.50

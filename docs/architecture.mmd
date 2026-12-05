@@ -1,0 +1,12 @@
+flowchart TB
+  operator["MSP operator browser"]
+  cf["Amazon CloudFront"]
+  operator --> cf
+  cf --> site["Amazon S3<br/>static console"]
+  cf -->|"/api/*"| api["Amazon API Gateway<br/>HTTP API"]
+  api --> fn["AWS Lambda<br/>reconcile and clerk"]
+  fn --> corpus["Amazon S3<br/>usage, licences, invoices"]
+  fn --> audit["Amazon DynamoDB<br/>audit log"]
+  fn --> strands["Strands Agents<br/>list findings, evidence, memo"]
+  strands --> bedrock["Amazon Bedrock<br/>Nova Micro"]
+  bedrock --> guard["Amazon Bedrock Guardrails"]
