@@ -1,0 +1,3 @@
+row_id,account_id,tenant_id,period,service,usage_type,usage_amount,unit,unblended_cost_usd,reserved_hours,on_demand_hours,reserved_rate_usd,on_demand_rate_usd,coverage_basis_hours
+use_ls_rds,222233334444,lakeside,2026-11,AmazonRDS,InstanceUsage:db.m5.large,2920,Hours,584.00,1460,1460,0.12,0.28,730
+use_ls_cw,222233334444,lakeside,2026-11,AmazonCloudWatch,CW:MetricMonitorUsage,65,Metrics,6.50,,,,,

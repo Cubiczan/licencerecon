@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "period": "2026-11",
+  "periodLabel": "November 2026",
+  "notice": "Fictional tenants and invented figures for the LicenceRecon demo. Not a customer result.",
+  "tenants": [
+    {
+      "id": "northshore",
+      "name": "Northshore Retail Co.",
+      "vertical": "Retail",
+      "accountId": "111122223333",
+      "region": "us-east-1"
+    },
+    {
+      "id": "lakeside",
+      "name": "Lakeside Payments Ltd.",
+      "vertical": "Payments",
+      "accountId": "222233334444",
+      "region": "us-east-1"
+    },
+    {
+      "id": "harbour",
+      "name": "Harbour Distribution Inc.",
+      "vertical": "Distribution",
+      "accountId": "333344445555",
+      "region": "us-east-1"
+    }
+  ]
+}

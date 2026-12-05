@@ -1,0 +1,40 @@
+{
+  "name": "licencerecon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LicenceRecon — an MSP FinOps clerk that reconciles licences, usage, and invoices. Cubiczan LLC entry for the AWS MSP AI Hackathon, Track 1.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "tsx scripts/generate-data.ts",
+    "dev": "tsx src/local.ts",
+    "start": "tsx src/local.ts",
+    "test": "tsx --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "screenshots": "tsx scripts/capture-screenshots.ts",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy --all --require-approval never"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.716.0",
+    "@aws-sdk/client-dynamodb": "^3.716.0",
+    "@aws-sdk/client-s3": "^3.716.0",
+    "@aws-sdk/credential-providers": "^3.716.0",
+    "@aws-sdk/lib-dynamodb": "^3.716.0",
+    "@strands-agents/sdk": "1.28.0",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "aws-cdk": "^2.178.0",
+    "aws-cdk-lib": "^2.178.0",
+    "constructs": "^10.4.2",
+    "esbuild": "^0.24.2",
+    "mermaid": "^11.4.1",
+    "playwright": "^1.49.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

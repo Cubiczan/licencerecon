@@ -1,0 +1,3 @@
+row_id,account_id,tenant_id,period,service,usage_type,usage_amount,unit,unblended_cost_usd,reserved_hours,on_demand_hours,reserved_rate_usd,on_demand_rate_usd,coverage_basis_hours
+use_hb_wms,333344445555,harbour,2026-11,AWSMarketplace,RouteboardWMS,0,API-Calls,480.00,,,,,
+use_hb_ec2,333344445555,harbour,2026-11,AmazonEC2,BoxUsage:m5.large,480,Hours,210.00,,,,,

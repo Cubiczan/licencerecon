@@ -1,0 +1,5 @@
+row_id,account_id,tenant_id,period,service,usage_type,usage_amount,unit,unblended_cost_usd,reserved_hours,on_demand_hours,reserved_rate_usd,on_demand_rate_usd,coverage_basis_hours
+use_ns_s3_storage,111122223333,northshore,2026-11,AmazonS3,TimedStorage-ByteHrs,4200,GB-Mo,80.00,,,,,
+use_ns_s3_requests,111122223333,northshore,2026-11,AmazonS3,Requests-Tier1,1200000,Requests,12.00,,,,,
+use_ns_ec2,111122223333,northshore,2026-11,AmazonEC2,BoxUsage:t3.medium,720,Hours,87.60,,,,,
+use_ns_transfer,111122223333,northshore,2026-11,AWSDataTransfer,DataTransfer-Out-Bytes,180,GB,18.25,,,,,

@@ -1,0 +1,11 @@
+{
+  "app": "npx tsx infra/bin/app.ts",
+  "watch": {
+    "include": ["infra/**/*.ts", "src/**/*.ts", "web/**/*", "data/generated/**/*"],
+    "exclude": ["cdk.out", "node_modules", "test", "docs"]
+  },
+  "context": {
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "modelId": "amazon.nova-micro-v1:0"
+  }
+}
