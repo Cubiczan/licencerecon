@@ -114,7 +114,7 @@ function renderInline(escaped) {
       index += 1;
       continue;
     }
-    if (!code && !strong && escaped[index] === "*") {
+    if (!code && !strong && escaped[index] === "*" && isEmphasis(escaped, index, emphasis)) {
       emphasis = !emphasis;
       html += emphasis ? "<em>" : "</em>";
       index += 1;
@@ -127,4 +127,12 @@ function renderInline(escaped) {
   if (strong) html += "</strong>";
   if (emphasis) html += "</em>";
   return html;
+}
+
+/** A multiplication sign has space around it. Emphasis must touch the word it wraps. */
+function isEmphasis(text, index, open) {
+  const previous = index === 0 ? "" : text[index - 1];
+  const next = index + 1 >= text.length ? "" : text[index + 1];
+  if (!open) return next !== "" && !/\s/.test(next);
+  return previous !== "" && !/\s/.test(previous);
 }

@@ -24,6 +24,18 @@ test("a bold span cannot smuggle a tag", () => {
   assert.equal(html.includes("<script>"), false);
 });
 
+test("multiplication signs in formulas stay visible", () => {
+  const html = renderMarkdown("Formula: unused_seats * monthly_unit_cost and on_demand_hours * (on_demand_rate - reserved_rate).");
+  assert.match(html, /unused_seats \* monthly_unit_cost/);
+  assert.match(html, /on_demand_hours \* \(on_demand_rate - reserved_rate\)/);
+  assert.equal(html.includes("<em>"), false);
+});
+
+test("a word wrapped in single asterisks is still emphasis", () => {
+  const html = renderMarkdown("The *unused* seats are reclaimable.");
+  assert.match(html, /The <em>unused<\/em> seats/);
+});
+
 test("numbered lines separated by blank lines keep their numbers", () => {
   const html = renderMarkdown("1. First entitlement.\n\n2. Second entitlement.");
   assert.match(html, /<p>1\. First entitlement\.<\/p>/);
