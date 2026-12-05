@@ -38,7 +38,7 @@ export async function handleRequest(app: App, method: string, url: string, rawBo
       return detail ? json(200, detail) : json(404, { error: "Unknown tenant" });
     }
 
-    const memo = match(pathname, /^\/api\/findings\/([a-z0-9_-]+)\/memo$/);
+    const memo = match(pathname, /^\/api\/findings\/([A-Za-z0-9_-]+)\/memo$/);
     if (method === "GET" && memo) {
       const text = app.memo(memo[1]);
       if (!text) return json(404, { error: "Unknown finding" });
@@ -52,7 +52,7 @@ export async function handleRequest(app: App, method: string, url: string, rawBo
       };
     }
 
-    const finding = match(pathname, /^\/api\/findings\/([a-z0-9_-]+)$/);
+    const finding = match(pathname, /^\/api\/findings\/([A-Za-z0-9_-]+)$/);
     if (method === "GET" && finding) {
       const detail = app.finding(finding[1]);
       return detail ? json(200, detail) : json(404, { error: "Unknown finding" });

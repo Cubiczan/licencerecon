@@ -59,6 +59,14 @@ test("local API serves the console, the books, a cited answer, and the audit", a
     assert.match(memo, /SYNTHETIC DEMO DATA/);
     assert.match(memo, /\$792\.00/);
 
+    const chargeback = await getJson(`${base}/api/findings/f-northshore-chargeback-AmazonS3`);
+    assert.equal(chargeback.finding.impactUsd, "$92.00");
+    const coverage = await getJson(`${base}/api/findings/f-lakeside-coverage-AmazonRDS`);
+    assert.equal(coverage.finding.direction, "coverage");
+    const varianceMemo = await fetch(`${base}/api/findings/f-lakeside-variance-AmazonRDS/memo`);
+    assert.equal(varianceMemo.ok, true);
+    assert.match(await varianceMemo.text(), /408\.80/);
+
     const ask = await getJson(`${base}/api/ask`, {
       method: "POST",
       headers: { "content-type": "application/json" },
