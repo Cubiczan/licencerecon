@@ -184,7 +184,8 @@ async function renderFinding(id) {
   const finding = detail.finding;
   const explain = el("div", { id: "explain-answer" });
   const button = el("button", { dataset: { testid: "explain" }, onclick: async (event) => {
-    event.currentTarget.disabled = true;
+    const target = event.currentTarget;
+    target.disabled = true;
     explain.replaceChildren(el("p", { class: "status" }, "Asking Amazon Bedrock…"));
     try {
       const reply = await api("/api/explain", { method: "POST", body: JSON.stringify({ findingId: id }) });
@@ -192,7 +193,7 @@ async function renderFinding(id) {
     } catch (error) {
       explain.replaceChildren(el("p", { class: "error" }, error.message));
     } finally {
-      event.currentTarget.disabled = false;
+      target.disabled = false;
     }
   } }, "Explain with Amazon Bedrock");
 

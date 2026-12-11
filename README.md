@@ -156,7 +156,7 @@ The $200 hackathon credit on account `268874114756` expires **31 December 2026, 
 
 ## Screenshots
 
-Taken with Playwright (`npm run screenshots`) against a local run. The clerk session in these images is the local mock. The header names Amazon Bedrock and the model id production calls. A deployed stack uses the same screens with the live session label.
+Taken with Playwright on 11 December 2026 against the live deployment at https://d2q5we7ekw30el.cloudfront.net (Amazon Bedrock, `amazon.nova-micro-v1:0`, guardrail attached). All data is synthetic. `npm run screenshots` regenerates the same set against a local run with the Bedrock mock.
 
 ### 1. Overview
 
@@ -173,6 +173,8 @@ Taken with Playwright (`npm run screenshots`) against a local run. The clerk ses
 ### 4. Ask
 
 ![Ask panel citing reclaimable licences](docs/screenshots/04-bedrock-ask.png)
+
+![Ask panel citing the under-invoiced client](docs/screenshots/07-bedrock-ask-under-invoiced.png)
 
 ### 5. Architecture
 
