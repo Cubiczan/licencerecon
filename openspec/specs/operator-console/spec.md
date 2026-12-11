@@ -34,6 +34,17 @@ The system SHALL produce a plain-text memo for a finding whose dollar amounts ar
 - **WHEN** an operator requests the memo for a finding
 - **THEN** the memo names the tenant, the impact, the formula, and the source row identifiers, and states that the data is synthetic
 
+### Requirement: Markdown answers stay text-safe
+The console SHALL render emphasis, inline code, and tight lists in a clerk answer as formatting. Any HTML in the answer SHALL be shown as text and SHALL NOT be interpreted as markup.
+
+#### Scenario: Bold text renders
+- **WHEN** an answer contains bold markdown
+- **THEN** the console shows the emphasised words without the asterisks
+
+#### Scenario: HTML is not executed
+- **WHEN** an answer contains a script or image tag
+- **THEN** the console shows that tag as text
+
 ### Requirement: Audit trail
 The system SHALL record each clerk tool call and explanation request with the time, tool name, and a short result summary, and the console SHALL list those records.
 

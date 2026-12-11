@@ -1,3 +1,5 @@
+import { renderMarkdown } from "./markdown.js";
+
 const main = document.querySelector("#main");
 const chips = document.querySelector("#chips");
 
@@ -259,8 +261,10 @@ async function submitAsk(input, answer, submit) {
 }
 
 function renderReply(reply) {
+  const answer = el("div", { class: "answer", dataset: { testid: "answer-text" } });
+  answer.innerHTML = renderMarkdown(reply.answer);
   return el("div", {}, [
-    el("div", { class: "answer", dataset: { testid: "answer-text" } }, reply.answer),
+    answer,
     el("p", { class: "status" }, `${reply.provider} · ${reply.modelId} · ${reply.sessionLabel}`),
     el("div", { class: "tools", dataset: { testid: "tool-calls" } }, (reply.toolCalls || []).map((call) => {
       const args = Object.entries(call.input || {}).map(([key, value]) => `${key}=${value}`).join(", ");

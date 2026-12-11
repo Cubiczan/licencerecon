@@ -7,6 +7,8 @@ import type { Corpus, Finding } from "../types.js";
 import { composeAnswer, composeExplanation, selectFindings, tenantName, type ToolCallRecord } from "./compose.js";
 import { allowedCents, settleAnswer } from "./dollars.js";
 import { renderMemo } from "./memo.js";
+import { frameForModel } from "./frame.js";
+import { isGuardrailRefusal } from "./guardrail-topic.js";
 import { CLERK_SYSTEM_PROMPT } from "./prompt.js";
 
 export class BedrockCallError extends Error {
@@ -66,7 +68,7 @@ async function runAgent(
 
   let modelText = "";
   try {
-    const result = await agent.invoke(prompt);
+    const result = await agent.invoke(frameForModel(prompt));
     modelText = result.toString();
   } catch (error) {
     const message = error instanceof Error ? error.message : "Amazon Bedrock call failed";
@@ -74,17 +76,27 @@ async function runAgent(
   }
 
   const cited = seen.length > 0 ? dedupe(seen) : fallback;
+  const grounds = cited.length > 0 ? cited : fallback;
   const deterministic = fallback.length === 1 && prompt.startsWith("Explain finding")
     ? composeExplanation(corpus, fallback[0])
-    : composeAnswer(corpus, cited.length > 0 ? cited : fallback, null);
-  const settled = settleAnswer(modelText, deterministic, allowedCents(cited.length > 0 ? cited : fallback));
-  const answer = settled.replaced ? settled.text : withCitations(settled.text, cited);
+    : composeAnswer(corpus, grounds, null);
+  if (isGuardrailRefusal(modelText)) {
+    return {
+      answer: `${deterministic}\n\nThe guardrail held the model draft, so this answer is the cited synthetic books.`,
+      replaced: true,
+      toolCalls,
+      citations: citationsFor(grounds),
+      findings: grounds,
+    };
+  }
+  const settled = settleAnswer(modelText, deterministic, allowedCents(grounds));
+  const answer = settled.replaced ? settled.text : withCitations(settled.text, grounds);
   return {
     answer,
     replaced: settled.replaced,
     toolCalls,
-    citations: citationsFor(cited),
-    findings: cited,
+    citations: citationsFor(grounds),
+    findings: grounds,
   };
 }
 

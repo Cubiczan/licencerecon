@@ -46,7 +46,7 @@ flowchart TB
 
 The same diagram is in [docs/architecture.mmd](docs/architecture.mmd) and [docs/HLD.md](docs/HLD.md).
 
-Amazon Bedrock is the required AWS AI service and it is called at runtime. The Strands Agents SDK (`@strands-agents/sdk`) owns the tool loop: `list_findings`, `get_finding`, and `draft_memo`. The model id is `BEDROCK_MODEL_ID` (default `amazon.nova-micro-v1:0`). A Bedrock Guardrail is created by the stack and attached to the Converse request. Dollar amounts that are not in the tool results are discarded and replaced with the cited books.
+Amazon Bedrock is the required AWS AI service and it is called at runtime. The Strands Agents SDK (`@strands-agents/sdk`) owns the tool loop: `list_findings`, `get_finding`, and `draft_memo`. The model id is `BEDROCK_MODEL_ID` (default `amazon.nova-micro-v1:0`). A Bedrock Guardrail is created by the stack and attached to the Converse request. Its denied topic blocks claims about a real company outside the three fictional tenants. It does not block questions about those demo books. Every model turn is also prefixed with “From these synthetic demo books only”, which is what the live guardrail already allows. If a draft is still held, the API shows the cited books instead. Dollar amounts that are not in the tool results are discarded the same way. Redeploying this stack publishes guardrail version 2. The console renders `**bold**` and lists in Bedrock answers, and shows any HTML in the answer as text.
 
 There is no always-on compute. Lambda reserved concurrency is 2. The HTTP API is throttled to 5 requests per second, burst 10.
 
